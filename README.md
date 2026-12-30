@@ -5,7 +5,7 @@ Style: white background, soft rose and plum ink with a little gold, elegant seri
 Flow (timer and phase dots at the bottom, Replay button top-right):
 0. Intro screen: "Made for you, Ahamed". The name cycles through ~14 scripts (English, Urdu, Hindi, Arabic, etc.). The visitor taps "Tap to open", which starts the music.
 1. Words: each language appears in the centre, then scatters. Counters show sentences (up to 22,186) and languages (117).
-2. Pakistan: the words gather into a map of Pakistan in the centre, outlined in gold words, with the caption "all the way to you".
+2. India: the words gather into a map of India in the centre, outlined in gold words, with the caption "all the way to you".
 3. Him: the words form his portrait (from the attached photo) in rows of single-tone letters. Dense plum letters make the dark areas, lighter rose letters make the light areas.
 4. Tulip (3D, Three.js): the letters fly into a realistic tulip, going bud, then stem and leaves, then bloom. It has six cupped petals (3 outer, 3 inner), stamens, a smooth stem and two long wrapping leaves. Words follow each petal's surface, always upright and readable, with solid petal bodies (not see-through) and realistic shading. Use my screenshots as the visual reference.
 5. Ending (stays forever): the tulip in front of his letter portrait, which breathes gently. A ring of words orbits the flower, words fall slowly like petals, and the tulip sways. No heart bursts.

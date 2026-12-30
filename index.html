@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>I love you</title>
-<meta name="claude:search" content="An animated love letter written entirely in the words I love you, in 117 languages. Over twenty thousand phrases in rose and plum ink on white fill a map of Pakistan, form his portrait, opening on a greeting whose name changes script, then grow into a 3D tulip of words that buds, grows a stem and long leaves and opens in front of his portrait, with words falling like petals and circling the flower. Drag to turn it and zoom in to read each word. Opens with a tap that starts a looping song. Live sentence and language counters, phase dots, timer, sound toggle and replay.">
+<meta name="claude:search" content="An animated love letter written entirely in the words I love you, in 117 languages. Over twenty thousand phrases in rose and plum ink on white fill a map of India, form his portrait, opening on a greeting whose name changes script, then grow into a 3D tulip of words that buds, grows a stem and long leaves and opens in front of his portrait, with words falling like petals and circling the flower. Drag to turn it and zoom in to read each word. Opens with a tap that starts a looping song. Live sentence and language counters, phase dots, timer, sound toggle and replay.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Noto+Nastaliq+Urdu:wght@500&display=swap" rel="stylesheet">
@@ -69,7 +69,7 @@ button:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
 
 <div id="big" aria-live="polite"><div><div id="word"></div><div id="lang"></div></div></div>
 
-<div class="tag" id="tP">Pakistan</div>
+<div class="tag" id="tP">India</div>
 <div class="tag" id="tTo">all the way to you</div>
 
 <div id="end">
@@ -79,7 +79,7 @@ button:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
 </div>
 
 <div class="hud" id="bar">
- <span data-p="0">words</span><span data-p="1">Pakistan</span><span data-p="2">him</span><span data-p="3">bud</span><span data-p="4">stem</span><span data-p="5">bloom</span><span data-p="6">quote</span>
+ <span data-p="0">words</span><span data-p="1">India</span><span data-p="2">him</span><span data-p="3">bud</span><span data-p="4">stem</span><span data-p="5">bloom</span><span data-p="6">quote</span>
  <span id="clock">00:00</span><button id="snd" type="button" aria-pressed="true">Sound on</button>
  </div>
 <button id="again" type="button" aria-label="Replay from the start">Replay</button>
@@ -115,10 +115,9 @@ const TOTAL=22186;                                 /* every "I love you" written
 $('nT').textContent=TOTAL.toLocaleString();
 
 /* decorative, simplified country outlines in a 1000 x 870 box */
-const PAK=new Path2D("M396,11 L416,24 L424,47 L469,58 L442,83 L412,87 L371,80 L358,93 L368,118 L377,138 L399,152 L376,169 L376,190 L350,219 L333,249 L305,279 L273,277 L244,308 L261,321 L264,343 L280,358 L285,383 L225,383 L207,402 L188,395 L180,374 L159,352 L109,357 L65,358 L27,362 L37,328 L76,313 L74,300 L61,295 L60,269 L34,257 L23,239 L10,224 L55,238 L82,234 L99,238 L104,231 L123,234 L158,222 L159,197 L174,181 L194,181 L197,172 L218,169 L228,171 L238,163 L237,146 L248,128 L266,121 L255,101 L281,102 L288,92 L287,81 L300,68 L297,54 L291,42 L307,29 L336,23 L367,19 L380,14 L396,11Z");
 const IND=new Path2D("M469,58 L498,93 L495,116 L506,131 L505,146 L485,142 L493,174 L519,193 L557,213 L540,226 L529,254 L556,265 L581,279 L616,295 L653,299 L669,314 L690,317 L722,324 L745,323 L748,312 L744,293 L746,281 L763,274 L765,297 L766,303 L790,314 L807,310 L830,312 L852,311 L854,293 L843,284 L865,280 L890,258 L921,240 L943,247 L963,235 L975,253 L966,265 L995,269 L997,280 L988,286 L990,304 L971,298 L936,319 L937,335 L922,360 L920,374 L908,398 L887,391 L886,421 L880,431 L883,444 L870,451 L855,404 L848,404 L843,423 L829,408 L837,391 L849,390 L862,365 L846,360 L821,361 L795,357 L793,336 L780,335 L758,322 L749,342 L768,357 L752,368 L746,379 L762,387 L758,404 L767,426 L771,450 L767,461 L749,460 L716,467 L717,488 L703,506 L664,525 L634,560 L613,578 L586,597 L586,610 L573,618 L548,628 L536,630 L528,652 L533,690 L535,714 L523,742 L523,791 L509,793 L497,815 L505,824 L480,833 L471,853 L461,861 L435,834 L422,793 L412,763 L403,750 L388,722 L382,685 L377,667 L352,627 L341,570 L333,533 L333,498 L328,471 L289,488 L269,485 L234,449 L247,439 L239,427 L207,402 L225,383 L285,383 L280,358 L264,343 L261,321 L244,308 L273,277 L305,279 L333,249 L350,219 L376,190 L376,169 L399,152 L377,138 L368,118 L358,93 L371,80 L412,87 L442,83 L469,58Z");
 const tctx=document.createElement('canvas').getContext('2d');
-const edgeP=[];{tctx.lineWidth=6;for(let g=0;edgeP.length<400&&g<80000;g++){const x=8+Math.random()*462,y=8+Math.random()*398;if(tctx.isPointInStroke(PAK,x,y))edgeP.push([x,y])}}
+const edgeP=[];{tctx.lineWidth=6;for(let g=0;edgeP.length<620&&g<200000;g++){const x=205+Math.random()*795,y=55+Math.random()*809;if(tctx.isPointInStroke(IND,x,y))edgeP.push([x,y])}}
 const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
 const rnd=n=>Math.floor(Math.random()*n);
 
@@ -156,12 +155,12 @@ function layout(){
  D=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;
  for(const c of [cv,bk,oc]){c.width=W*D;c.height=H*D}for(const t of [cx,bx,ox])t.setTransform(D,0,0,D,0,0);
  const top=Math.min(124,H*.17),bot=60,avail=H-top-bot;
- const ms=Math.min(W*.9/462,avail*.8/397),mx=(W-462*ms)/2-8*ms,my=top+(avail-397*ms)/2-30*ms;
+ const ms=Math.min(W*.9/790,avail*.8/803),mx=(W-790*ms)/2-207*ms,my=top+(avail-803*ms)/2-58*ms;
  const R=Math.min(W*.46,avail*.43,280);
  const B=Math.min(W*.94,avail*.76,600);
  G={ms,mx,my,R,ccx:W/2,ccy:top+avail*.47,B,bx:W/2-B/2,by:top+avail*.02,top,avail};
  const pos=(el,x,y)=>{el.style.left=(mx+x*ms)+'px';el.style.top=(my+y*ms)+'px'};
- pos($('tP'),239,-14);pos($('tTo'),239,440);
+ pos($('tP'),602,14);pos($('tTo'),602,908);
  $('end').style.top=(top+avail*.8)+'px';
 }
 
@@ -176,11 +175,8 @@ function pack(test,x0,y0,x1,y1,fs){const out=[],lh=fs*1.12,sp=fs*.3;let j=rnd(NL
 const MAT={mist:'#c98aa2',gold:'#c08a4e',rose:'#d9487a'};
 function slots(name){
  const z=G.ms;let a=[];
- if(name==='map'){const fs=cl(z*9.5,2.6,5.6);
-  a=pack((x,y)=>tctx.isPointInPath(IND,(x-G.mx)/z,(y-G.my)/z),G.mx+200*z,G.my+55*z,G.mx+1000*z,G.my+865*z,fs).map(q=>({...q,m:'rose',a:.95}));
-  for(const e of edgeP)a.push({x:G.mx+e[0]*z,y:G.my+e[1]*z,s:fs*.85/AF,i:rnd(NL),m:'gold',a:.9})}
- if(name==='pak'){const fs=cl(z*8.5,2.4,5);
-  a=pack((x,y)=>tctx.isPointInPath(PAK,(x-G.mx)/z,(y-G.my)/z),G.mx+8*z,G.my+8*z,G.mx+470*z,G.my+405*z,fs).map(q=>({...q,m:'rose',a:1}));
+ if(name==='india'){const fs=cl(z*9.5,2.8,5);
+  a=pack((x,y)=>tctx.isPointInPath(IND,(x-G.mx)/z,(y-G.my)/z),G.mx+205*z,G.my+55*z,G.mx+1000*z,G.my+865*z,fs).map(q=>({...q,m:'rose',a:1}));
   for(const e of edgeP)a.push({x:G.mx+e[0]*z,y:G.my+e[1]*z,s:fs*.85/AF,i:rnd(NL),m:'gold',a:.9})}
  if(name==='her'){const fs=cl(G.R/50,3.2,6),R=G.R;
   a=pack((x,y)=>(x-G.ccx)**2+(y-G.ccy)**2<R*R,G.ccx-R,G.ccy-R,G.ccx+R,G.ccy+R,fs).map(q=>({...q,m:'her',a:1}))}
@@ -190,7 +186,7 @@ function slots(name){
 /* words left over after a shape is full */
 function extra(name){
  if(name==='her'){const R=G.R,t=Math.random()*6.283,d=Math.random(),r=R+8+d*R*.3;return{x:G.ccx+Math.cos(t)*r,y:G.ccy+Math.sin(t)*r,s:(4+Math.random()*4)/AF,i:rnd(NL),m:Math.random()<.4?'gold':'mist',a:Math.random()<.45?.5-d*.45:0,w:1}}
- if(name==='pak'){const e=edgeP[rnd(edgeP.length)];return{x:G.mx+e[0]*G.ms,y:G.my+e[1]*G.ms,s:3/AF,i:rnd(NL),m:'gold',a:0}}
+ if(name==='india'){const e=edgeP[rnd(edgeP.length)];return{x:G.mx+e[0]*G.ms,y:G.my+e[1]*G.ms,s:3/AF,i:rnd(NL),m:'gold',a:0}}
  return{...field(),a:0}}
 function field(){return{x:Math.random()*W,y:G.top*.6+Math.random()*(H-G.top*.6),s:(6+Math.random()*11)/AF,i:rnd(NL),a:.12+Math.random()*.3,m:Math.random()<.12?'gold':'mist',w:6+Math.random()*10}}
 
@@ -435,7 +431,7 @@ async function play(){
  bx.clearRect(0,0,W,H);bk.style.opacity=1;
  for(const p of P){p.a=p.ta=p.sa=0;p.t0=0;p.du=.001;p.x=p.tx=p.sx=W/2;p.y=p.ty=p.sy=H/2;p.m=p.tm=p.sm='mist';p.land=null}
  /* the shapes' word counts decide how many fill the opening haze, so the total is exact */
- const TN=FWORDS.length,shapes=slots('pak').length+slots('her').length+TN;
+ const TN=FWORDS.length,shapes=slots('india').length+slots('her').length+TN;
  FX.on=false;bk.classList.remove('breathe');T.on=false;T.o=0;T.Z=1;T.px=0;T.py=0;T.pitch=-.3;T.lastO=-1;tShown=0;cv.style.cursor='';$('zoom').classList.remove('on');
  hazeGoal=Math.max(0,TOTAL-NP-shapes);
  if(reduce){for(const p of P)p.a=p.ta=0;T.on=true;T.o=1;fStart(performance.now()-20000,[]);$('zoom').classList.add('on');haze=hazeGoal;born=NP;written=shapes-TN;tShown=TN;langs=NL;phase(6);$('end').classList.add('on');clockOn=false;return}
@@ -455,8 +451,8 @@ async function play(){
   hazeOn=false;w.style.opacity=0;w.style.transform='scale(.85)';lg.textContent='';
   phase(1);
 
-  /* 2. the words gather into Pakistan */
-  await enter('pak',id,{spread:3,du:1.8,writeFor:1.3});
+  /* 2. the words gather into India */
+  await enter('india',id,{spread:3,du:1.8,writeFor:1.3});
   await sleep(2800,id);tag('tP',1);
   await sleep(1600,id);tag('tTo',1);
   await sleep(2600,id);
